@@ -1,0 +1,9 @@
+# Archives and notes for teammates, sent outside the repository
+*.zip
+team/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+node_modules/

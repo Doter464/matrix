@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matrix — tests</title>
+<script type="importmap">
+  {
+    "imports": {
+      "node:test": "./browser/node-test-shim.js",
+      "node:assert/strict": "./browser/assert-shim.js"
+    }
+  }
+</script>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; margin: 32px; color: #1C1F26; background: #F3F4F1; }
+  #summary { font-weight: 700; font-size: 20px; }
+  .fail { color: #B4432D; }
+  .pass { color: #1E9E9A; }
+  li { margin: 8px 0; }
+  code { white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<h1>Matrix test suite</h1>
+<p id="summary">running…</p>
+<ul id="failures"></ul>
+<script type="module">
+  import { run, setCurrentFile } from './browser/node-test-shim.js';
+  import { TEST_FILES } from './all.js';
+
+  const importFailures = [];
+  for (const file of TEST_FILES) {
+    setCurrentFile(file);
+    try {
+      await import(file);
+    } catch (error) {
+      importFailures.push({ name: `${file} (import)`, message: error instanceof Error ? error.message : String(error) });
+    }
+  }
+  const result = await run();
+  const failures = [...importFailures, ...result.failures];
+  const summary = document.getElementById('summary');
+  summary.textContent = `passed: ${result.passed}, failed: ${failures.length}`;
+  summary.className = failures.length ? 'fail' : 'pass';
+  const list = document.getElementById('failures');
+  for (const failure of failures) {
+    const item = document.createElement('li');
+    const name = document.createElement('strong');
+    name.textContent = failure.name;
+    const message = document.createElement('code');
+    message.textContent = `\n${failure.message}`;
+    item.append(name, message);
+    list.append(item);
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "matrix",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Matrix: POS, stock and recipe cards for Bishkek cafés, with a network that rescues surplus between venues.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
