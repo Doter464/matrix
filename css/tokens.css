@@ -1,0 +1,105 @@
+/* Matrix design tokens: the Bishkek mosaic world.
+   Tile-white ground, a grout grid, four glazes and ink. Square corners only.
+   Night theme: the same mosaic after dark, set by data-theme="dark" on <html>. */
+
+:root {
+  color-scheme: light;
+
+  /* Ground */
+  --tile: #F3F4F1;
+  --grout: #E1E3DE;
+  --surface: #FFFFFF;
+
+  /* Ink */
+  --ink: #1C1F26;
+  --ink-2: #4A4F59;
+  --ink-3: #5F646E;
+  --line: var(--ink);
+
+  /* Glazes */
+  --cobalt: #1F4FA8;
+  --cobalt-deep: #183F87;
+  --turquoise: #1E9E9A;
+  --ochre: #D9A21B;
+  --brick: #B4432D;
+  --brick-deep: #96361F;
+  --grey: #8A8F98;
+
+  /* Text on a glazed fill, on an ink fill, and on ochre */
+  --on-glaze: #FFFFFF;
+  --on-ink: #FFFFFF;
+  --on-ochre: #1C1F26;
+
+  /* The network band */
+  --band: var(--cobalt);
+  --on-band: #FFFFFF;
+  --band-muted: #DCE4F5;
+
+  /* Unglazed mosaic tiles */
+  --m1: #D7DAD3;
+  --m2: #CDD1C8;
+  --m3: #E2E4DE;
+  --mark: #C5C9C0;
+  --venue-other: var(--ink-2);
+
+  /* State glazes */
+  --state-fresh: var(--turquoise);
+  --state-soon: var(--ochre);
+  --state-risk: var(--brick);
+  --state-rescued: var(--cobalt);
+  --state-lost: var(--grey);
+
+  /* Type */
+  --font-display: "Unbounded", "Segoe UI", system-ui, sans-serif;
+  --font-text: "Geologica", "Segoe UI", system-ui, sans-serif;
+
+  /* Spacing on an 8px rhythm */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+  --s8: 64px;
+
+  --grid: 48px;
+  --rule: 2px solid var(--line);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Night: dark tiles, softened ink and lines, glazes lifted so they still read.
+   Text stays below pure white and lines below the text, to keep the glare down. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --tile: #15171B;
+  --grout: #20232A;
+  --surface: #1D2025;
+
+  --ink: #E3E4DF;
+  --ink-2: #B1B5BC;
+  --ink-3: #959AA3;
+  --line: #6B717B;
+
+  --cobalt: #6E9CF0;
+  --cobalt-deep: #8FB3F4;
+  --turquoise: #3DBDB7;
+  --ochre: #E0AF3E;
+  --brick: #E27C66;
+  --brick-deep: #EC9A88;
+  --grey: #737881;
+
+  --on-glaze: #111318;
+  --on-ink: #15171B;
+
+  --band: #1A3366;
+  --on-band: #E3E4DF;
+  --band-muted: #B6C3E2;
+
+  --m1: #2C3037;
+  --m2: #343840;
+  --m3: #282B31;
+  --mark: #3B3F47;
+  --venue-other: #7E838C;
+}

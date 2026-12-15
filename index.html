@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Matrix: cafés rescue each other’s stock</title>
+  <meta name="description" content="Matrix is the till, stock and techcards for cafés and restaurants in Bishkek, with a network that passes surplus to the venues nearby.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#F3F4F1">
+  <script>
+    {
+      // The starting theme, set before the first paint: the saved choice, else the
+      // system setting. Same rule as pickTheme in src/ui/theme.js.
+      let saved = null;
+      try { saved = localStorage.getItem('matrix.theme'); } catch {}
+      document.documentElement.dataset.theme = saved === 'light' || saved === 'dark' ? saved
+        : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600&family=Unbounded:wght@500;600;700&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/landing.css">
+  <script type="module" src="src/ui/landing/main.js"></script>
+</head>
+<body class="landing">
+  <a class="skip-link" href="#page" data-i18n="app.skip">Skip to content</a>
+  <header class="site-header" id="site-header"></header>
+  <main id="page" tabindex="-1"></main>
+  <footer class="site-footer" id="site-footer"></footer>
+  <p class="visually-hidden" id="hero-status" role="status" aria-live="polite"></p>
+  <noscript><p class="noscript">This page needs JavaScript to show the live figures. The demo is at <a href="app.html">app.html</a>.</p></noscript>
+</body>
+</html>

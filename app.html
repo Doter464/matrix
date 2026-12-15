@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Matrix - live demo</title>
+  <meta name="description" content="Matrix demo: point of sale, stock, techcards and a network of cafés that rescue each other's surplus.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#F3F4F1">
+  <script>
+    {
+      // The starting theme, set before the first paint: the saved choice, else the
+      // system setting. Same rule as pickTheme in src/ui/theme.js.
+      let saved = null;
+      try { saved = localStorage.getItem('matrix.theme'); } catch {}
+      document.documentElement.dataset.theme = saved === 'light' || saved === 'dark' ? saved
+        : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600&family=Unbounded:wght@500;600;700&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/app.css">
+  <script type="module" src="src/ui/app/main.js"></script>
+</head>
+<body class="app">
+  <a class="skip-link" href="#screen" data-i18n="app.skip">Skip to content</a>
+  <div class="app-shell" id="app">
+    <aside class="rail" id="rail"></aside>
+    <header class="topbar" id="topbar"></header>
+    <main class="screen" id="screen" tabindex="-1"></main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript><p class="noscript">Matrix needs JavaScript to run the demo.</p></noscript>
+</body>
+</html>

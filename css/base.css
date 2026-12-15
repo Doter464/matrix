@@ -1,0 +1,597 @@
+/* Shared base: reset, ground, type, controls and the tessera primitives. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scrollbar-color: var(--ink-3) var(--grout);
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--tile);
+  background-image:
+    linear-gradient(var(--grout) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grout) 1px, transparent 1px);
+  background-size: var(--grid) var(--grid);
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-size: 16px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  caret-color: var(--cobalt);
+}
+
+::selection {
+  background: var(--ochre);
+  color: var(--on-ochre);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--cobalt);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--cobalt);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Buttons: solid glazed tiles or ink-outlined tiles. */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s2);
+  min-height: 48px;
+  padding: 0 var(--s5);
+  border: 2px solid transparent;
+  border-radius: 0;
+  background: none;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+}
+
+.btn--primary {
+  background: var(--cobalt);
+  color: var(--on-glaze);
+}
+
+.btn--primary:hover {
+  background: var(--cobalt-deep);
+}
+
+.btn--outline {
+  border-color: var(--line);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.btn--outline:hover {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+.btn--quiet {
+  padding: 0 var(--s3);
+  min-height: 40px;
+  color: var(--ink-2);
+}
+
+.btn--quiet:hover {
+  color: var(--ink);
+  background: var(--grout);
+}
+
+.btn--small {
+  min-height: 40px;
+  padding: 0 var(--s4);
+  font-size: 15px;
+}
+
+.btn[disabled],
+.btn[aria-disabled="true"] {
+  background: var(--grout);
+  border-color: var(--grout);
+  color: var(--ink-3);
+  cursor: not-allowed;
+}
+
+/* Windows: white panes with an ink border. */
+
+.window {
+  background: var(--surface);
+  border: var(--rule);
+}
+
+/* Inputs: square, ink-bordered. */
+
+.field {
+  display: grid;
+  gap: var(--s1);
+}
+
+.field > span {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.input {
+  min-height: 48px;
+  padding: 0 var(--s3);
+  border: 2px solid var(--line);
+  border-radius: 0;
+  background: var(--surface);
+}
+
+.input::placeholder {
+  color: var(--ink-3);
+}
+
+/* Logo mark: a 3x3 grid of tesserae. */
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s3);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.logo-mark {
+  display: grid;
+  grid-template-columns: repeat(3, var(--mark-size, 8px));
+  gap: calc(var(--mark-size, 8px) * 0.3);
+}
+
+.logo-mark i {
+  width: var(--mark-size, 8px);
+  height: var(--mark-size, 8px);
+  background: var(--mark);
+}
+
+.logo-mark i.a {
+  background: var(--brick);
+}
+
+.logo-mark i.b {
+  background: var(--turquoise);
+}
+
+/* State chips: a glazed tessera and ink text (text never sits on a light glaze). */
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.chip-tile {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  background: var(--chip, var(--grey));
+}
+
+.chip--fresh { --chip: var(--state-fresh); }
+.chip--soon { --chip: var(--state-soon); }
+.chip--risk { --chip: var(--state-risk); }
+.chip--rescued { --chip: var(--state-rescued); }
+.chip--lost { --chip: var(--state-lost); }
+
+.demo-label {
+  display: inline-block;
+  padding: 2px var(--s2);
+  background: var(--ink);
+  color: var(--on-ink);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* Tile bars: one column of tesserae per day; forecast days are ghost tiles. */
+
+.tile-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  min-height: calc(var(--bar-tiles, 10) * 9px);
+}
+
+.tile-col {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 2px;
+  width: 7px;
+}
+
+.tile-bars .tile {
+  display: block;
+  width: 7px;
+  height: 7px;
+  background: var(--bar-glaze, var(--cobalt));
+}
+
+.tile-bars .tile.ghost {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--bar-glaze, var(--cobalt));
+}
+
+.tile-col.is-forecast:first-of-type,
+.tile-col:not(.is-forecast) + .tile-col.is-forecast {
+  margin-left: var(--s2);
+}
+
+/* Score tiles: ten tesserae, some glazed. */
+
+.score-tiles {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.score-tiles .tile {
+  width: 8px;
+  height: 8px;
+  background: var(--grout);
+}
+
+.score-tiles .tile.on {
+  background: var(--score-glaze, var(--cobalt));
+}
+
+/* Shared by the landing page and the app. */
+
+.skip-link {
+  position: absolute;
+  left: var(--s4);
+  top: -100px;
+  z-index: 20;
+  padding: var(--s2) var(--s4);
+  background: var(--ink);
+  color: var(--on-ink);
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  top: var(--s4);
+}
+
+.noscript {
+  padding: var(--s6);
+}
+
+.note {
+  color: var(--ink-2);
+  font-size: 14px;
+  max-width: 60ch;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3);
+}
+
+.lang-tile {
+  min-width: 48px;
+  padding: 0 var(--s3);
+}
+
+/* The night switch: the moon is glazed ochre while the night theme is on. */
+.theme-tile {
+  width: 48px;
+  padding: 0;
+}
+
+.theme-tile[aria-pressed="true"] {
+  color: var(--ochre);
+}
+
+.theme-tile[aria-pressed="true"]:hover {
+  color: var(--on-ink);
+}
+
+.kpi-value {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.kpi-note {
+  color: var(--ink-2);
+  font-size: 14px;
+}
+
+/* Quantity tiles: one tessera per litre, kilogram or piece. */
+
+.qty-tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  max-width: calc(20 * 22px);
+}
+
+.qty-tiles i {
+  width: 18px;
+  height: 18px;
+}
+
+.qty-tiles i.used,
+.legend-tile.used {
+  background: var(--turquoise);
+}
+
+.qty-tiles i.surplus,
+.legend-tile.surplus {
+  background: var(--brick);
+}
+
+/* Legends: a glazed tessera and a word. */
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2) var(--s5);
+  padding: 0;
+  list-style: none;
+  color: var(--ink-2);
+  font-size: 14px;
+}
+
+.legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+}
+
+.legend-tile {
+  display: inline-block;
+  flex: none;
+  width: 12px;
+  height: 12px;
+}
+
+.legend-tile.ours { background: var(--brick); }
+.legend-tile.rescued { background: var(--cobalt); }
+.legend-tile.needs { background: var(--turquoise); }
+.legend-tile.other { background: var(--venue-other); }
+.legend-tile.route { background: var(--ochre); }
+.legend-tile.sold { background: var(--cobalt); }
+.legend-tile.ghost { box-shadow: inset 0 0 0 1.5px var(--cobalt); }
+.legend-tile.me { background: var(--cobalt); }
+
+/* Tables */
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  padding: var(--s3) var(--s4);
+  border-bottom: 1px solid var(--grout);
+  text-align: left;
+  vertical-align: top;
+}
+
+.table thead th {
+  border-bottom: var(--rule);
+  color: var(--ink-2);
+  font-size: 14px;
+  font-weight: 600;
+  vertical-align: bottom;
+}
+
+.table-scroll {
+  position: relative;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.table tbody th {
+  font-weight: 600;
+}
+
+.table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.table .num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Two figures side by side, the better one on the tile ground. */
+
+.versus {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px;
+  background: var(--line);
+  border: var(--rule);
+}
+
+.versus > div {
+  display: grid;
+  gap: var(--s1);
+  padding: var(--s3) var(--s4);
+  background: var(--surface);
+}
+
+.versus dt {
+  color: var(--ink-2);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.versus dd {
+  margin: 0;
+}
+
+.versus .is-best {
+  background: var(--tile);
+}
+
+.versus .is-best .kpi-value {
+  color: var(--cobalt);
+}
+
+/* Joint order: a pool of tiles and the price tiers. */
+
+.pool {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+
+.pool i {
+  width: 14px;
+  height: 14px;
+}
+
+.pool i.me { background: var(--cobalt); }
+.pool i.them { background: var(--turquoise); }
+
+.tiers {
+  display: grid;
+  padding: 0;
+  list-style: none;
+  border: var(--rule);
+}
+
+.tiers li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2) var(--s4);
+  padding: var(--s2) var(--s3);
+  border-top: 1px solid var(--grout);
+}
+
+.tiers li:first-child {
+  border-top: 0;
+}
+
+.tiers li > span:nth-child(2) {
+  margin-left: auto;
+  font-weight: 600;
+}
+
+.tiers li.is-reached {
+  background: var(--tile);
+}
+
+/* Mosaic panel: the neighbourhood drawn as tesserae. */
+
+.mosaic {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), 1fr);
+  grid-template-rows: repeat(var(--rows), 1fr);
+  gap: var(--mosaic-gap, 4px);
+  padding: var(--mosaic-gap, 4px);
+  background: var(--grout);
+  aspect-ratio: var(--cols) / var(--rows);
+}
+
+.mosaic i {
+  background: var(--m1);
+}
+
+.mosaic i.m2 { background: var(--m2); }
+.mosaic i.m3 { background: var(--m3); }
+.mosaic i.v-brick { background: var(--brick); }
+.mosaic i.v-turquoise { background: var(--turquoise); }
+.mosaic i.v-cobalt { background: var(--cobalt); }
+.mosaic i.v-grey { background: var(--grey); }
+.mosaic i.v-ink { background: var(--venue-other); }
+.mosaic i.path { background: var(--ochre); }
+
+.mosaic.is-animating i.path {
+  animation: tile-glaze 320ms var(--ease-out) both;
+  animation-delay: calc(var(--i) * 60ms);
+}
+
+@keyframes tile-glaze {
+  from {
+    background: var(--m1);
+    transform: scale(0.6);
+  }
+  to {
+    background: var(--ochre);
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 1ms !important;
+  }
+}

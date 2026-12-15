@@ -1,0 +1,1251 @@
+/* Landing page: Bishkek's cafés as one mosaic panel. Saturated glazes live only
+   in the mosaics and in the one cobalt band; everything else is tile, white and ink. */
+
+.section-inner,
+.site-header-inner,
+.site-footer-inner,
+.hero {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding-left: var(--s7);
+  padding-right: var(--s7);
+}
+
+#page:focus {
+  outline: none;
+}
+
+/* Header */
+
+.site-header {
+  border-bottom: var(--rule);
+}
+
+.site-header-inner {
+  display: flex;
+  align-items: center;
+  gap: var(--s6);
+  min-height: 96px;
+}
+
+.logo {
+  --mark-size: 10px;
+  font-size: 24px;
+}
+
+.site-nav {
+  margin-left: auto;
+}
+
+.site-nav ul {
+  display: flex;
+  gap: var(--s6);
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav a {
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.site-nav a:hover {
+  text-decoration: underline;
+}
+
+.header-tools {
+  display: flex;
+  gap: var(--s2);
+}
+
+.header-tools .theme-tile {
+  min-height: 40px;
+}
+
+/* Hero */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 600px) auto;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s7);
+  padding-top: var(--s6);
+  padding-bottom: var(--s7);
+}
+
+.hero h1 {
+  font-size: clamp(40px, 4.2vw, 60px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.hero-lead {
+  max-width: 34em;
+  margin-top: var(--s5);
+  color: var(--ink-2);
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3);
+  margin-top: var(--s6);
+}
+
+.btn--hero {
+  min-height: 64px;
+  padding: 0 var(--s6);
+  font-size: 18px;
+}
+
+.btn--block {
+  width: 100%;
+}
+
+.hero-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s5);
+  margin-top: var(--s7);
+}
+
+.hero-facts > div {
+  padding-top: var(--s3);
+  border-top: var(--rule);
+}
+
+.hero-facts dt {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.hero-facts dd {
+  margin-top: var(--s1);
+  color: var(--ink-2);
+  font-size: 15px;
+}
+
+.source-link {
+  font-size: 13px;
+}
+
+.hero-facts .source-link,
+.fact .source-link {
+  display: block;
+  margin-top: var(--s1);
+}
+
+/* The stage: the neighbourhood mosaic with the offer window set into it. */
+
+.hero-stage {
+  width: min(700px, max(440px, calc(100svh - 216px)));
+  container-type: inline-size;
+}
+
+/* A small mosaic has no free corner: the window moves under it. */
+@container (max-width: 599px) {
+  .stage-panel .offer-window {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    width: auto;
+    margin: calc(-1 * var(--s7)) var(--s4) 0;
+    padding: var(--s4);
+  }
+}
+
+.stage-panel {
+  position: relative;
+}
+
+.stage-panel .mosaic {
+  --mosaic-gap: 5px;
+}
+
+.stage-label {
+  position: absolute;
+  top: var(--s3);
+  right: var(--s3);
+  z-index: 1;
+}
+
+.offer-window {
+  position: absolute;
+  left: var(--s5);
+  bottom: var(--s3);
+  z-index: 1;
+  display: grid;
+  gap: 10px;
+  width: min(360px, calc(100% - 2 * var(--s5)));
+  padding: 20px;
+}
+
+.offer-window h2 {
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.offer-window h2:focus {
+  outline: none;
+}
+
+.offer-window .qty-tiles i {
+  width: 12px;
+  height: 12px;
+}
+
+.offer-window .qty-tiles {
+  gap: 2px;
+}
+
+.offer-window .chip {
+  justify-self: start;
+}
+
+.surplus-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s1) var(--s3);
+  padding-top: var(--s3);
+  border-top: var(--rule);
+  font-weight: 600;
+}
+
+.surplus-figure {
+  color: var(--brick);
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.stage-legend {
+  margin-top: var(--s3);
+}
+
+.status {
+  color: var(--ink-2);
+  font-size: 14px;
+}
+
+.saved {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s1) var(--s3);
+  padding-top: var(--s3);
+  border-top: var(--rule);
+}
+
+.saved-label {
+  font-weight: 600;
+}
+
+.saved-value {
+  color: var(--cobalt);
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+/* Venues ranked for an offer */
+
+.ranking {
+  display: grid;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+}
+
+.ranking li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--s3);
+  padding: 6px var(--s2);
+  border-top: 1px solid var(--grout);
+}
+
+.ranking li:first-child {
+  border-top: 0;
+}
+
+.ranking li.is-chosen {
+  background: var(--tile);
+  font-weight: 600;
+}
+
+.ranking-score {
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Sections */
+
+.section {
+  padding: 96px 0;
+}
+
+.section-head {
+  display: grid;
+  gap: var(--s4);
+  max-width: 62ch;
+  margin-bottom: var(--s7);
+}
+
+.section-head h2 {
+  font-size: clamp(30px, 3vw, 44px);
+  letter-spacing: -0.015em;
+}
+
+.section-head p {
+  color: var(--ink-2);
+  font-size: 18px;
+}
+
+.subhead {
+  margin: var(--s8) 0 var(--s5);
+  font-size: 22px;
+  font-weight: 600;
+}
+
+/* Problem */
+
+.problem-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--s5);
+}
+
+.fact {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: var(--s5);
+  padding: var(--s5);
+  border-top: 1px solid var(--grout);
+}
+
+.fact:first-child {
+  border-top: 0;
+}
+
+.fact dt {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.fact dd {
+  display: grid;
+  gap: var(--s2);
+}
+
+.share-tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+
+.share-tiles i {
+  width: 12px;
+  height: 12px;
+  background: var(--grout);
+}
+
+.share-tiles--brick { --share: var(--brick); }
+.share-tiles--ochre { --share: var(--ochre); }
+
+.share-tiles i.on {
+  background: var(--share);
+}
+
+.share-tiles i.range {
+  background: var(--surface);
+  box-shadow: inset 0 0 0 2px var(--share);
+}
+
+.estimate {
+  display: grid;
+  gap: var(--s4);
+  padding: var(--s6);
+}
+
+.estimate h3 {
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.estimate-value {
+  color: var(--brick);
+  font-family: var(--font-display);
+  font-size: clamp(28px, 2.6vw, 38px);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.estimate-formula {
+  font-size: 17px;
+}
+
+.causes-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--s5);
+  padding: 0;
+  list-style: none;
+}
+
+.causes-list li {
+  display: grid;
+  align-content: start;
+  gap: var(--s2);
+  padding-top: var(--s4);
+  border-top: var(--rule);
+}
+
+.causes-list h4,
+.plan h4 {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.causes-list p,
+.plan p {
+  color: var(--ink-2);
+}
+
+/* Evidence */
+
+/* No quote is left alone on its row: a short last row shares the full width.
+   Wide screens: three to a row. Narrower: two, then one. */
+.quotes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--s5);
+  padding: 0;
+  list-style: none;
+}
+
+.quotes > li:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 901px) {
+  .quotes {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .quotes > li,
+  .quotes > li:last-child:nth-child(odd) {
+    grid-column: span 2;
+  }
+
+  .quotes > li:nth-child(3n + 1):nth-last-child(2),
+  .quotes > li:nth-child(3n + 1):nth-last-child(2) + li {
+    grid-column: span 3;
+  }
+
+  .quotes > li:nth-child(3n + 1):last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+.quote-where {
+  white-space: nowrap;
+}
+
+.quote {
+  display: grid;
+  gap: var(--s4);
+  padding: var(--s5);
+}
+
+.quote blockquote p {
+  font-size: 18px;
+}
+
+.quote-who {
+  color: var(--ink-2);
+  font-size: 14px;
+}
+
+/* Solution: capabilities as cells of one panel, the network glazed cobalt. */
+
+.capabilities {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2px;
+  padding: 0;
+  list-style: none;
+  background: var(--line);
+  border: var(--rule);
+}
+
+.capability {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  padding: var(--s5);
+  background: var(--surface);
+}
+
+.capability h3 {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.capability p {
+  color: var(--ink-2);
+}
+
+.capability a {
+  margin-top: auto;
+  padding-top: var(--s3);
+  font-weight: 500;
+}
+
+/* The network leads by size and by its route drawing, not by a fill:
+   saturated colour stays in the mosaics and the one cobalt band. */
+.capability--network {
+  grid-row: span 2;
+  justify-content: flex-start;
+  gap: var(--s3);
+}
+
+.capability--network .route-strip {
+  margin-bottom: var(--s3);
+}
+
+.capability--network .route-strip i {
+  width: 20px;
+  height: 20px;
+}
+
+.capability--network h3 {
+  font-size: 28px;
+}
+
+.capability--network p {
+  font-size: 18px;
+}
+
+.offline-line {
+  margin-top: var(--s5);
+  max-width: 70ch;
+  font-weight: 500;
+}
+
+/* The network band */
+
+.band {
+  padding: 96px 0;
+  background: var(--band);
+  color: var(--on-band);
+}
+
+.band .section-head p {
+  color: var(--band-muted);
+}
+
+.deal-steps {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--s4);
+  padding: 0;
+  list-style: none;
+}
+
+.deal-step {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: var(--s3);
+  padding: var(--s5);
+  color: var(--ink);
+}
+
+.deal-step-number {
+  color: var(--cobalt);
+  font-family: var(--font-display);
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.deal-step h3 {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.deal-step-visual {
+  display: grid;
+  align-content: center;
+  min-height: 132px;
+}
+
+.deal-step p {
+  color: var(--ink-2);
+  font-size: 14px;
+}
+
+.deal-step .qty-tiles i {
+  width: 12px;
+  height: 12px;
+}
+
+.deal-step .qty-tiles {
+  gap: 3px;
+}
+
+.deal-step .ranking li {
+  padding: var(--s1) var(--s2);
+}
+
+.slip {
+  display: grid;
+  gap: var(--s1);
+  padding: var(--s3);
+  border: 1px solid var(--ink-3);
+  font-size: 13px;
+}
+
+.slip div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s3);
+}
+
+.slip dt {
+  flex: none;
+  color: var(--ink-2);
+}
+
+.slip dd {
+  font-weight: 600;
+  text-align: right;
+}
+
+.route-strip {
+  display: flex;
+  gap: 3px;
+}
+
+.route-strip i {
+  width: 16px;
+  height: 16px;
+}
+
+.route-strip .v-brick { background: var(--brick); }
+.route-strip .v-turquoise { background: var(--turquoise); }
+.route-strip .path { background: var(--ochre); }
+
+.deal-step .step-figure {
+  color: var(--cobalt);
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 600;
+}
+
+.joint {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: var(--s6);
+  margin-top: var(--s5);
+  padding: var(--s6);
+  color: var(--ink);
+}
+
+.joint-main {
+  display: grid;
+  align-content: start;
+  gap: var(--s4);
+}
+
+.joint h3 {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.joint .table th .legend-tile {
+  margin-right: var(--s2);
+  vertical-align: -1px;
+}
+
+.band-note {
+  max-width: 70ch;
+  margin-top: var(--s6);
+  font-size: 18px;
+  font-weight: 500;
+}
+
+/* Live demo */
+
+.demo-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  align-items: center;
+  gap: var(--s7);
+}
+
+.demo-copy {
+  display: grid;
+  justify-items: start;
+  gap: var(--s5);
+}
+
+.demo-copy h2 {
+  font-size: clamp(30px, 3vw, 44px);
+  letter-spacing: -0.015em;
+}
+
+.demo-copy > p {
+  color: var(--ink-2);
+  font-size: 18px;
+}
+
+.numbered {
+  display: grid;
+  gap: var(--s5);
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.numbered li {
+  position: relative;
+  display: grid;
+  gap: var(--s1);
+  padding-left: 56px;
+  counter-increment: step;
+}
+
+.numbered li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: var(--rule);
+  background: var(--surface);
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+.numbered h3 {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.numbered h3 a {
+  color: var(--ink);
+}
+
+.numbered p {
+  color: var(--ink-2);
+}
+
+.demo-preview {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.demo-preview iframe {
+  position: absolute;
+  inset: 0;
+  width: 200%;
+  height: 200%;
+  border: 0;
+  transform: scale(0.5);
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+
+/* How the AI works */
+
+.ai-check {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--s6);
+  padding: var(--s6);
+}
+
+.ai-check-copy {
+  display: grid;
+  align-content: start;
+  gap: var(--s4);
+}
+
+.ai-check h3 {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.ai-check-chart {
+  display: grid;
+  align-content: end;
+  gap: var(--s4);
+  margin: 0;
+}
+
+.ai-check-chart .tile-bars {
+  justify-content: space-between;
+}
+
+.ai-check-chart .tile-col,
+.ai-check-chart .tile-bars .tile {
+  width: 10px;
+}
+
+.ai-check-chart .tile-bars .tile {
+  height: 10px;
+}
+
+.ai-check-chart figcaption {
+  display: grid;
+  gap: var(--s2);
+}
+
+.section .table-scroll.window {
+  margin-top: var(--s5);
+}
+
+.algorithms {
+  font-size: 14px;
+}
+
+.table-scroll + .note {
+  margin-top: var(--s3);
+}
+
+.algorithms tbody th {
+  min-width: 160px;
+}
+
+.algorithms td {
+  min-width: 180px;
+}
+
+/* Compare */
+
+.compare th.is-matrix,
+.compare td.is-matrix {
+  background: var(--tile);
+}
+
+.compare td {
+  min-width: 150px;
+}
+
+.compare tbody th {
+  min-width: 200px;
+}
+
+.verdict {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--s2);
+  font-weight: 600;
+}
+
+/* The marker sits on the first line when the verdict wraps. */
+.verdict i {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  margin-top: 0.3em;
+  margin-top: calc((1lh - 12px) / 2);
+}
+
+.verdict--yes i { background: var(--turquoise); }
+.verdict--partial i { background: var(--ochre); }
+
+.verdict--none {
+  color: var(--ink-2);
+  font-weight: 400;
+  font-size: 14px;
+}
+
+.verdict--none i {
+  box-shadow: inset 0 0 0 2px var(--grey);
+}
+
+.verdict-note {
+  display: block;
+  margin-top: var(--s1);
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+.compare .source-link {
+  display: block;
+  margin-top: var(--s1);
+}
+
+/* Next steps */
+
+.next-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--s8);
+}
+
+.next-grid h2 {
+  margin-bottom: var(--s5);
+  font-size: clamp(30px, 3vw, 44px);
+  letter-spacing: -0.015em;
+}
+
+.next-grid > div > p {
+  max-width: 62ch;
+  font-size: 17px;
+}
+
+.next-grid > div:last-child .subhead {
+  margin-top: 0;
+}
+
+/* Footer */
+
+.site-footer {
+  padding: var(--s8) 0 var(--s7);
+  border-top: var(--rule);
+}
+
+.site-footer-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: var(--s7);
+}
+
+.footer-brand {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  gap: var(--s3);
+}
+
+.footer-title {
+  margin-bottom: var(--s4);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.sources {
+  display: grid;
+  gap: var(--s2);
+  padding: 0;
+  list-style: none;
+}
+
+/* Laptops */
+
+@media (max-width: 1200px) {
+  .deal-steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s3);
+  }
+
+  /* Each step becomes a row: number, words, then the picture on the right. */
+  .deal-step {
+    grid-template-columns: 56px minmax(0, 1fr) minmax(0, 320px);
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "num title visual"
+      "num text visual";
+    column-gap: var(--s5);
+  }
+
+  .deal-step-number { grid-area: num; }
+  .deal-step h3 { grid-area: title; }
+  .deal-step-visual { grid-area: visual; min-height: 0; }
+  .deal-step > p { grid-area: text; }
+
+  .problem-grid,
+  .ai-check,
+  .joint {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .causes-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1100px) {
+  .section-inner,
+  .site-header-inner,
+  .site-footer-inner,
+  .hero {
+    padding-left: var(--s6);
+    padding-right: var(--s6);
+  }
+
+  .site-nav ul {
+    gap: var(--s5);
+  }
+
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--s6);
+  }
+
+  .hero-stage {
+    width: 100%;
+  }
+
+  .hero-lead {
+    font-size: 18px;
+  }
+
+  .capabilities {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .capability--network {
+    grid-column: span 2;
+    grid-row: auto;
+  }
+
+  .demo-grid,
+  .next-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s7);
+  }
+}
+
+/* Tablets: the hero stacks; the offer window sits under the mosaic. */
+
+@media (max-width: 900px) {
+  .site-header-inner {
+    flex-wrap: wrap;
+    gap: 0 var(--s5);
+    min-height: 0;
+    padding-top: var(--s4);
+    padding-bottom: var(--s3);
+  }
+
+  .header-tools {
+    margin-left: auto;
+  }
+
+  .site-nav {
+    order: 3;
+    width: 100%;
+    margin: var(--s3) 0 0;
+  }
+
+  .site-nav ul {
+    flex-wrap: wrap;
+    gap: var(--s2) var(--s5);
+  }
+
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero h1 {
+    font-size: clamp(34px, 7vw, 52px);
+  }
+
+  .hero-stage {
+    max-width: 640px;
+  }
+
+  .site-footer-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Phones */
+
+@media (max-width: 640px) {
+  .section-inner,
+  .site-header-inner,
+  .site-footer-inner,
+  .hero {
+    padding-left: var(--s4);
+    padding-right: var(--s4);
+  }
+
+  .section,
+  .band {
+    padding: var(--s8) 0;
+  }
+
+  .stage-panel .mosaic {
+    --mosaic-gap: 2px;
+  }
+
+  /* One row of section links; on the narrowest phones it scrolls sideways. */
+  .site-nav {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .site-nav ul {
+    flex-wrap: nowrap;
+    gap: var(--s3);
+    font-size: 14px;
+  }
+
+  /* Each algorithm becomes a block of label and value pairs. */
+  .algorithms thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .algorithms tbody,
+  .algorithms tr,
+  .algorithms tbody th,
+  .algorithms td {
+    display: block;
+    min-width: 0;
+  }
+
+  .algorithms tr {
+    padding: var(--s3) var(--s4);
+    border-bottom: 1px solid var(--grout);
+  }
+
+  .algorithms tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .algorithms tbody th,
+  .algorithms td {
+    padding: 0;
+    border-bottom: 0;
+  }
+
+  .algorithms tbody th {
+    margin-bottom: var(--s2);
+    font-size: 16px;
+  }
+
+  .algorithms td {
+    display: grid;
+    grid-template-columns: 6.5em minmax(0, 1fr);
+    gap: var(--s3);
+    padding: var(--s1) 0;
+  }
+
+  .algorithms td::before {
+    content: attr(data-label);
+    color: var(--ink-2);
+    font-weight: 600;
+  }
+
+  .btn--hero {
+    width: 100%;
+    min-height: 56px;
+  }
+
+  .hero {
+    padding-top: var(--s5);
+    padding-bottom: var(--s6);
+  }
+
+  .hero-lead {
+    margin-top: var(--s4);
+    font-size: 17px;
+  }
+
+  .hero-actions {
+    margin-top: var(--s5);
+  }
+
+  .hero-facts {
+    margin-top: var(--s6);
+  }
+
+  .fact {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s2);
+  }
+
+  .capabilities,
+  .causes-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .deal-step {
+    grid-template-columns: 40px minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas:
+      "num title"
+      "visual visual"
+      "text text";
+    column-gap: var(--s3);
+  }
+
+  .deal-step-number {
+    font-size: 32px;
+  }
+
+  .capability--network {
+    grid-column: auto;
+  }
+
+  .joint,
+  .ai-check,
+  .estimate {
+    padding: var(--s4);
+  }
+
+  .joint .table th,
+  .joint .table td {
+    padding-left: var(--s2);
+    padding-right: var(--s2);
+  }
+
+  /* The compare table scrolls sideways; the feature names stay in view. */
+  .compare thead th:first-child,
+  .compare tbody th {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    min-width: 136px;
+    background: var(--surface);
+    box-shadow: inset -1px 0 0 var(--grout);
+  }
+
+  .compare td {
+    min-width: 136px;
+  }
+
+  .demo-preview {
+    aspect-ratio: 4 / 3;
+  }
+
+  .ai-check-chart .tile-col,
+  .ai-check-chart .tile-bars .tile {
+    width: 7px;
+  }
+
+  .ai-check-chart .tile-bars .tile {
+    height: 7px;
+  }
+}
